@@ -279,8 +279,10 @@ public class Battle
 
     static string Pick(string[] arr, int i) => arr == null || arr.Length == 0 ? null : arr[Mathf.Min(i, arr.Length - 1)];
 
+    // need с префиксом "S:" — сюжетный флаг из сохранения (например, услышанное воспоминание)
     List<Act> AvailableActs() =>
-        E.acts.FindAll(a => (a.need == null || flags.Contains(a.need)) && !flags.Contains("done:" + a.name));
+        E.acts.FindAll(a => (a.need == null || flags.Contains(a.need) || (a.need.StartsWith("S:") && S.Has(a.need.Substring(2))))
+            && !flags.Contains("done:" + a.name));
 
     void BuildSub()
     {
@@ -679,6 +681,63 @@ public class Battle
                     }
                     yield return Game.Wait(0.16f / dn);
                     break;
+                case "stamp": // штамп «ЗАБЫТЬ» опускается туда, где стоит сердце
+                    {
+                        float x = Mathf.Clamp(soul.x + R(-12, 12), box.xMin + 17, box.xMax - 17);
+                        float y = Mathf.Clamp(soul.y + R(-12, 12), box.yMin + 17, box.yMax - 17);
+                        var b = Spawn(x, y, 0, 0, "");
+                        b.size = new Vector2(34, 34);
+                        b.delay = 0.8f / sp;
+                        b.life = b.delay + 0.3f;
+                        b.tint = new Color(0.85f, 0.15f, 0.25f);
+                        yield return Game.Wait(0.95f / dn);
+                    }
+                    break;
+                case "claw": // клешня автомата падает на сердце и уезжает обратно
+                    {
+                        float x = Mathf.Clamp(soul.x, box.xMin + 8, box.xMax - 8);
+                        var b = Spawn(x, box.yMin + 6, 0, 0, "b_claw");
+                        b.delay = 0.6f / sp;
+                        b.life = 4f;
+                        b.r = 5;
+                        bool back = false;
+                        b.upd = bb =>
+                        {
+                            if (bb.t < bb.delay) return;
+                            if (!back && bb.p.y > box.yMax - 10) back = true;
+                            bb.v = new Vector2(0, back ? -150 * sp : 230 * sp);
+                        };
+                        yield return Game.Wait(1.05f / dn);
+                    }
+                    break;
+                case "wave": // звуковая волна с гуляющим просветом
+                    {
+                        bool left = UnityEngine.Random.value < 0.5f;
+                        float gy = box.center.y + Mathf.Sin(Time.time * 1.7f) * box.height * 0.3f;
+                        for (float y = box.yMin + 5; y < box.yMax; y += 13)
+                        {
+                            if (Mathf.Abs(y - gy) <= 24) continue;
+                            var b = Spawn(left ? box.xMin - 6 : box.xMax + 6, y, (left ? 85 : -85) * sp, 0);
+                            b.r = 3;
+                        }
+                        yield return Game.Wait(1.25f / dn);
+                    }
+                    break;
+                case "spiral": // два рукава спирали раскручиваются сверху
+                    {
+                        var c = new Vector2(box.center.x, box.yMin + 22);
+                        float a = R(0, 6.28f), dir = UnityEngine.Random.value < 0.5f ? 1 : -1;
+                        while (true)
+                        {
+                            for (int k = 0; k < 2; k++)
+                            {
+                                float aa = a + k * Mathf.PI;
+                                Spawn(c.x, c.y, Mathf.Cos(aa) * 75 * sp, Mathf.Sin(aa) * 75 * sp);
+                            }
+                            a += 0.38f * dir;
+                            yield return Game.Wait(0.15f / dn);
+                        }
+                    }
                 case "none":
                     yield return Game.Wait(1f);
                     break;
@@ -893,6 +952,32 @@ public class Battle
                 }
                 for (int y = 0; y < 245; y += 4) G.Rect(0, y, 640, 1, new Color(0, 0, 0, 0.15f));
                 break;
+            case "home":
+                for (int y = 0; y < 245; y += 7) G.Rect(0, y, 640, 7, Color.Lerp(Z(0.09f, 0.07f, 0.13f), Z(0.2f, 0.13f, 0.12f), y / 245f));
+                // обои со звёздочками
+                for (int i = 0; i < 34; i++)
+                {
+                    float x = (float)r.NextDouble() * 640, y = (float)r.NextDouble() * 200;
+                    float a = 0.2f + 0.15f * Mathf.Sin(t * 1.5f + i);
+                    G.Rect(x, y, 3, 3, Z(1f, 0.9f, 0.55f, a));
+                }
+                // окно с дождём
+                G.Rect(452, 36, 124, 104, Z(0.45f, 0.38f, 0.32f));
+                G.Rect(458, 42, 112, 92, Z(0.04f, 0.06f, 0.14f));
+                G.Glow(486, 66, 26, Z(0.9f, 0.9f, 0.75f, 0.35f));
+                for (int i = 0; i < 14; i++)
+                {
+                    float x = 460 + (i * 37) % 108, y = 42 + (t * 110 + i * 23) % 84;
+                    G.Rect(x, y, 1, 8, Z(0.5f, 0.6f, 0.9f, 0.5f));
+                }
+                G.Rect(512, 42, 4, 92, Z(0.45f, 0.38f, 0.32f));
+                G.Rect(458, 86, 112, 4, Z(0.45f, 0.38f, 0.32f));
+                // силуэт стола с тремя тарелками
+                G.Rect(60, 205, 250, 10, Z(0.07f, 0.05f, 0.05f));
+                G.Rect(72, 215, 8, 30, Z(0.07f, 0.05f, 0.05f));
+                G.Rect(290, 215, 8, 30, Z(0.07f, 0.05f, 0.05f));
+                for (int i = 0; i < 3; i++) G.Rect(90 + i * 72, 199, 40, 6, Z(0.3f, 0.28f, 0.3f, 0.8f));
+                break;
             default: // архив
                 for (int y = 0; y < 245; y += 7) G.Rect(0, y, 640, 7, Color.Lerp(Z(0.12f, 0.12f, 0.12f), Z(0.25f, 0.25f, 0.25f), y / 245f));
                 for (int i = 0; i < 8; i++) G.Rect(i * 84, 20, 50, 225, Z(0.16f, 0.16f, 0.16f));
@@ -1005,7 +1090,7 @@ public class Battle
         }
     }
 
-    static bool Directional(string spr) => spr == "b_thorn" || spr == "b_tear";
+    static bool Directional(string spr) => spr == "b_thorn" || spr == "b_tear" || spr == "b_straw";
 
     void DrawArena()
     {
@@ -1024,7 +1109,7 @@ public class Battle
                 float deg = Mathf.Atan2(b.v.y, b.v.x) * Mathf.Rad2Deg;
                 G.TexRot(t, x, y, 2, b.spr == "b_thorn" ? deg + 90 : deg - 90, b.tint, groupOff);
             }
-            else if (b.spr == "b_letter" || b.spr == "b_page" || b.spr == "b_moth" || b.spr == "b_tape" || b.spr == "b_petal")
+            else if (b.spr == "b_letter" || b.spr == "b_page" || b.spr == "b_moth" || b.spr == "b_tape" || b.spr == "b_petal" || b.spr == "b_feather")
                 G.TexRot(t, x, y, 2, Mathf.Sin(b.t * 6 + b.p.x) * 18, b.tint, groupOff);
             else G.TexC(t, x, y, 2, b.tint);
         }

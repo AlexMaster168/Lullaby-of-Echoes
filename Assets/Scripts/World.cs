@@ -80,13 +80,13 @@ public class World
     public void Remove(string id) => ents.RemoveAll(e => e.id == id);
 
     // ---------- Тайлы ----------
-    string AltFloor => area.zone == "dock" ? "street" : area.zone == "garden" ? "grass" : area.zone == "neon" ? "road0" : "carpet";
+    string AltFloor => area.zone == "dock" ? "street" : area.zone == "garden" ? "grass" : area.zone == "neon" ? "road0" : area.zone == "home" ? "rug" : "carpet";
 
     bool TileSolid(char ch)
     {
         switch (ch)
         {
-            case '#': case 'W': case '~': case ' ': case 'L': case 'C': case 'o': case 'p': case 'n': case 'g': case 'P': return true;
+            case '#': case 'W': case '~': case ' ': case 'L': case 'C': case 'o': case 'p': case 'n': case 'g': case 'P': case 'k': case 'd': return true;
         }
         return false;
     }
@@ -118,6 +118,8 @@ public class World
             case 'g': deco = "t_neon_gear" + ((int)(Time.time * 3) % 2); break;
             case 'b': deco = "t_arch_papers"; break;
             case 'P': deco = "t_arch_pedestal"; break;
+            case 'k': deco = "t_home_lamp"; break;
+            case 'd': deco = "t_home_boxes"; break;
         }
     }
 
@@ -304,16 +306,22 @@ public class World
     void DrawLights(int x0, int y0, int x1, int y1)
     {
         float t = Time.time;
-        float amb = area.zone == "dock" ? 0.25f : area.zone == "neon" ? 0.2f : 0;
+        float amb = area.zone == "dock" ? 0.25f : area.zone == "neon" ? 0.2f : area.zone == "home" ? 0.3f : 0;
         if (amb > 0) G.Rect(0, 0, Game.W, Game.H, new Color(0.02f, 0.02f, 0.08f, amb));
         float g = 1 - Pix.Gray * 0.7f;
         for (int y = y0; y <= y1; y++)
             for (int x = x0; x <= x1; x++)
             {
                 char ch = grid[x, y];
-                if (ch != 'L' && ch != 'n') continue;
+                if (ch != 'L' && ch != 'n' && ch != 'k') continue;
                 var s = ToScreen(x * T + 8, y * T + 4);
-                if (ch == 'L')
+                if (ch == 'k')
+                {
+                    float fl = 0.3f + 0.03f * Mathf.Sin(t * 5 + x);
+                    G.Glow(s.x, s.y + 16, 110, new Color(1f, 0.72f, 0.4f, fl * g));
+                    G.Glow(s.x, s.y, 26, new Color(1f, 0.9f, 0.7f, 0.5f * g));
+                }
+                else if (ch == 'L')
                 {
                     float fl = 0.34f + 0.05f * Mathf.Sin(t * 9 + x) + 0.04f * Mathf.Sin(t * 23 + y);
                     G.Glow(s.x, s.y + 30, 130, new Color(1f, 0.8f, 0.45f, fl * g));
@@ -385,6 +393,14 @@ public class World
                 break;
             case "neon":
                 for (int y = 0; y < 480; y += 4) G.Rect(0, y, 640, 1, new Color(0, 0, 0, 0.12f));
+                break;
+            case "home": // пылинки в свете ламп
+                for (int i = 0; i < 20; i++)
+                {
+                    float px = (i * 131 + t * (4 + i % 3)) % 660 - 10;
+                    float py = (i * 71 + Mathf.Sin(t * 0.7f + i) * 14 + t * (2 + i % 2)) % 480;
+                    G.Rect(px, py, 2, 2, new Color(1f, 0.9f, 0.7f, 0.22f));
+                }
                 break;
             case "arch":
                 G.Rect(0, 0, 640, 40, new Color(0, 0, 0, 0.35f));

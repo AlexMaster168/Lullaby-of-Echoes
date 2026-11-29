@@ -111,6 +111,13 @@ public static class Tracks
                     Pad(ARCH_PROG, "1+5:8", 2, 0.10f),
                     Acc(W.Box, ARCH_PROG, "-:4 x:4", 4, 0.05f));
 
+            case "home": // Старый Дом — колыбельная из шкатулки, которую давно не заводили
+                return Synth.Track(key, 58, 16, 3, 0.5f, 0.45f, 0.4f,
+                    Mel(W.Box, LULL, 0.24f, 1, 0),
+                    Acc(W.Pluck, LULL_PROG, "1:2 5:2 8:2", 1, 0.10f),
+                    Pad(LULL_PROG, "1+5:6", 2, 0.05f),
+                    Drums("h.....h.....", 0.06f));
+
             case "battle": // Встреча с Забытым
                 return Synth.Track(key, 140, 8, 4, 0.2f, 0.2f, 0.15f,
                     Mel(W.Sq, BATTLE, 0.11f, 0, 0.1f),

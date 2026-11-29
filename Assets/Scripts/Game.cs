@@ -30,7 +30,7 @@ public class Game : MonoBehaviour
 {
     public static Game I;
     public const float W = 640, H = 480;
-    public const int TotalEnemies = 11;
+    public const int TotalEnemies = 33;
     const string SaveKey = "LoE_save";
     public const string VoidKey = "LoE_void";
 

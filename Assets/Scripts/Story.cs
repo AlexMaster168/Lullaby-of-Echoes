@@ -87,20 +87,21 @@ public static class Story
         areas = new Dictionary<string, Area>();
 
         // ---------- АКТ 1: ТИХИЙ ПРИЧАЛ ----------
-        var m = new MB(46, 15, '.');
-        m.F(0, 0, 46, 2, '#');
-        for (int x = 2; x < 46; x += 4) m.P(x, 1, 'W');
-        m.F(0, 2, 46, 3, ',');
-        m.F(0, 12, 46, 3, '~');
+        var m = new MB(68, 15, '.');
+        m.F(0, 0, 68, 2, '#');
+        for (int x = 2; x < 68; x += 4) m.P(x, 1, 'W');
+        m.F(0, 2, 68, 3, ',');
+        m.F(0, 12, 68, 3, '~');
         m.Border();
-        m.P(4, 2, 'L').P(17, 2, 'L').P(30, 2, 'L').P(42, 2, 'L');
-        foreach (var x in new[] { 2, 7, 15, 20, 28, 33, 41 }) m.P(x, 11, 'o');
-        m.P(8, 9, 'l').P(20, 5, 'l').P(34, 5, 'l');
-        m.P(10, 13, 'C').P(27, 12, 'C').P(36, 13, 'C');
-        m.Choke(12, '#', '1').Choke(24, '~', '2').Choke(38, '#', 'K');
-        m.P(3, 7, '@').P(7, 4, 'N').P(17, 5, 'S').P(31, 10, 'T').P(20, 8, 'y').P(32, 7, 'x').P(43, 7, 'E');
+        foreach (var x in new[] { 4, 16, 24, 32, 40, 48, 56, 64 }) m.P(x, 2, 'L');
+        foreach (var x in new[] { 2, 7, 15, 18, 23, 26, 31, 34, 39, 42, 47, 50, 55, 58, 63 }) m.P(x, 11, 'o');
+        m.P(8, 9, 'l').P(17, 5, 'l').P(33, 5, 'l').P(49, 9, 'l').P(57, 5, 'l');
+        m.P(10, 13, 'C').P(25, 12, 'C').P(40, 13, 'C').P(50, 12, 'C').P(62, 13, 'C');
+        // 1 Письмо, 5 Чайка, 3 Зонт, 2 Часы, 6 Якорь, 4 Бутылка, K Смотритель
+        m.Choke(12, '#', '1').Choke(20, '~', '5').Choke(28, '#', '3').Choke(36, '~', '2').Choke(44, '#', '6').Choke(52, '~', '4').Choke(60, '#', 'K');
+        m.P(3, 7, '@').P(7, 4, 'N').P(16, 5, 'S').P(17, 8, 'y').P(25, 10, 'T').P(39, 7, 'x').P(47, 5, 's').P(65, 7, 'E');
         var dock = new Area { id = "dock", zone = "dock", music = "dock", title = "Тихий Причал", map = m.Rows() };
-        Common(dock, "letter", "clock", "keeper", 1, "garden");
+        Common(dock, "keeper", 1, "garden", "letter", "clock", "umbrella", "bottle", "gull", "anchor");
         dock.spawns['N'] = (x, y) => Npc("npc_bg", x, y, NpcBg);
         dock.spawns['y'] = (x, y) => Trigger("echo_dock", x, y, EchoDock);
         dock.spawns['x'] = (x, y) => Trigger("oculus_dock", x, y, OculusDock);
@@ -108,20 +109,24 @@ public static class Story
         areas["dock"] = dock;
 
         // ---------- АКТ 2: ЗАБЫТЫЙ САД ----------
-        m = new MB(46, 15, '.');
-        m.F(0, 0, 46, 2, '#');
-        for (int x = 1; x < 46; x += 5) m.P(x, 1, 'W');
-        m.F(0, 12, 46, 3, '#');
-        for (int x = 3; x < 46; x += 6) m.P(x, 12, 'W');
+        m = new MB(68, 15, '.');
+        m.F(0, 0, 68, 2, '#');
+        for (int x = 1; x < 68; x += 5) m.P(x, 1, 'W');
+        m.F(0, 12, 68, 3, '#');
+        for (int x = 3; x < 68; x += 6) m.P(x, 12, 'W');
         m.Border();
-        m.F(1, 2, 10, 3, ',').F(14, 9, 9, 3, ',').F(26, 2, 10, 3, ',').F(40, 9, 5, 3, ',');
-        m.P(3, 3, 'f').P(6, 10, 'F').P(9, 4, 'f').P(16, 3, 'F').P(19, 10, 'f').P(22, 4, 'F').P(28, 10, 'f').P(34, 3, 'F').P(41, 4, 'f').P(43, 10, 'F');
-        m.P(15, 5, 'p').P(35, 9, 'p').P(9, 9, 'p');
-        m.F(27, 9, 3, 2, '~');
-        m.Choke(12, '#', '1').Choke(24, '#', '2').Choke(38, '#', 'K');
-        m.P(3, 7, '@').P(6, 4, 'N').P(18, 5, 'S').P(31, 4, 'T').P(15, 7, 'y').P(33, 7, 'x').P(43, 7, 'E');
+        m.F(1, 2, 10, 3, ',').F(14, 9, 5, 3, ',').F(22, 2, 5, 3, ',').F(30, 9, 5, 3, ',').F(38, 2, 5, 3, ',')
+         .F(46, 9, 5, 3, ',').F(54, 2, 5, 3, ',').F(62, 9, 5, 3, ',');
+        m.P(3, 3, 'f').P(6, 10, 'F').P(9, 4, 'f').P(15, 3, 'F').P(17, 10, 'f').P(23, 10, 'F').P(25, 4, 'f')
+         .P(31, 3, 'F').P(33, 10, 'f').P(39, 10, 'F').P(41, 4, 'f').P(47, 3, 'F').P(49, 10, 'f').P(55, 10, 'F')
+         .P(57, 4, 'f').P(63, 3, 'F').P(65, 10, 'f');
+        m.P(9, 9, 'p').P(15, 5, 'p').P(33, 9, 'p').P(49, 5, 'p').P(57, 9, 'p');
+        m.F(40, 8, 2, 2, '~');
+        // 1 Кассета, 5 Улитка, 3 Семечко, 2 Надежда, 6 Качели, 4 Пугало, K Терновая
+        m.Choke(12, '#', '1').Choke(20, '#', '5').Choke(28, '#', '3').Choke(36, '#', '2').Choke(44, '#', '6').Choke(52, '#', '4').Choke(60, '#', 'K');
+        m.P(3, 7, '@').P(6, 4, 'N').P(15, 7, 'y').P(18, 5, 'S').P(24, 4, 'T').P(38, 7, 'x').P(48, 6, 's').P(65, 7, 'E');
         var garden = new Area { id = "garden", zone = "garden", music = "garden", title = "Забытый Сад", map = m.Rows() };
-        Common(garden, "tape", "hope", "thorn", 2, "neon");
+        Common(garden, "thorn", 2, "neon", "tape", "hope", "seed", "scarecrow", "snail", "swing");
         garden.spawns['N'] = (x, y) => Npc("npc_garden", x, y, NpcGarden);
         garden.spawns['y'] = (x, y) => Trigger("echo_garden", x, y, EchoGarden);
         garden.spawns['x'] = (x, y) => Trigger("oculus_garden", x, y, OculusGarden);
@@ -129,20 +134,21 @@ public static class Story
         areas["garden"] = garden;
 
         // ---------- АКТ 3: НЕОНОВЫЙ АРХИПЕЛАГ ----------
-        m = new MB(50, 15, '.');
-        m.F(0, 0, 50, 2, '#');
-        for (int x = 1; x < 50; x += 3) m.P(x, 1, 'W');
-        m.F(0, 12, 50, 1, 'W');
-        m.F(0, 13, 50, 2, '~');
-        m.F(0, 7, 50, 1, '=');
+        m = new MB(72, 15, '.');
+        m.F(0, 0, 72, 2, '#');
+        for (int x = 1; x < 72; x += 3) m.P(x, 1, 'W');
+        m.F(0, 12, 72, 1, 'W');
+        m.F(0, 13, 72, 2, '~');
+        m.F(0, 7, 72, 1, '=');
         m.Border();
-        m.P(5, 2, 'n').P(16, 2, 'n').P(27, 2, 'n').P(41, 2, 'n').P(47, 2, 'n');
-        m.P(9, 10, 'g').P(20, 10, 'g').P(33, 10, 'g').P(46, 10, 'g');
-        m.F(18, 2, 1, 5, '|');
-        m.Choke(12, '#', '1').Choke(24, '#', '2').Choke(36, '#', 'K').Choke(44, '#', 'O');
-        m.P(3, 7, '@').P(7, 4, 'N').P(17, 9, 'T').P(29, 4, 'S').P(40, 5, 's').P(48, 7, 'E');
+        foreach (var x in new[] { 5, 16, 23, 30, 37, 44, 51, 59, 67 }) m.P(x, 2, 'n');
+        foreach (var x in new[] { 9, 22, 29, 44, 51, 60, 68 }) m.P(x, 10, 'g');
+        m.F(15, 3, 1, 4, '|');
+        // 1 Мотылёк, 3 Телевизор, 2 Жетон, 5 Билетик, 4 Хваталка, 6 Автомат, K Торговец, O Окулюс
+        m.Choke(12, '#', '1').Choke(19, '#', '3').Choke(26, '#', '2').Choke(33, '#', '5').Choke(40, '#', '4').Choke(47, '#', '6').Choke(55, '#', 'K').Choke(63, '#', 'O');
+        m.P(3, 7, '@').P(7, 4, 'N').P(16, 9, 'T').P(24, 4, 'S').P(52, 5, 's').P(69, 7, 'E');
         var neon = new Area { id = "neon", zone = "neon", music = "neon", title = "Неоновый Архипелаг", map = m.Rows() };
-        Common(neon, "moth", "token", "merchant", 3, "archive");
+        Common(neon, "merchant", 3, "home", "moth", "token", "tv", "claw", "ticket", "jukebox");
         neon.spawns['N'] = (x, y) => Npc("npc_neon", x, y, NpcNeon);
         neon.spawns['O'] = (x, y) => S.Done("oculus") ? (S.erased.Contains("oculus") ? Enemy("oculus", x, y) : null) : new Ent
         {
@@ -151,35 +157,69 @@ public static class Story
         neon.onEnter = NeonIntro;
         areas["neon"] = neon;
 
+        // ---------- АКТ 4: СТАРЫЙ ДОМ ----------
+        m = new MB(64, 15, '.');
+        m.F(0, 0, 64, 2, '#');
+        for (int x = 3; x < 64; x += 7) m.P(x, 1, 'W');
+        m.F(0, 12, 64, 3, '#');
+        m.Border();
+        m.F(2, 5, 8, 5, ',').F(14, 5, 4, 5, ',').F(22, 5, 4, 5, ',').F(30, 5, 4, 5, ',').F(38, 5, 4, 5, ',')
+         .F(46, 5, 4, 5, ',').F(55, 5, 6, 5, ',');
+        m.P(2, 3, 'k').P(16, 10, 'k').P(24, 3, 'k').P(32, 10, 'k').P(40, 3, 'k').P(48, 10, 'k').P(57, 3, 'k');
+        m.P(9, 10, 'd').P(17, 3, 'd').P(33, 3, 'd').P(41, 10, 'd').P(56, 10, 'd');
+        // 1 Ночник, 4 Кроссовки, 2 Стул, 5 Чайник, 3 Фотография, K Радио
+        m.Choke(12, '#', '1').Choke(20, '#', '4').Choke(28, '#', '2').Choke(36, '#', '5').Choke(44, '#', '3').Choke(52, '#', 'K');
+        m.P(3, 7, '@').P(7, 4, 'N').P(16, 7, 'y').P(24, 5, 'S').P(48, 7, 'm').P(49, 4, 's').P(60, 7, 'E');
+        var home = new Area { id = "home", zone = "home", music = "home", title = "Старый Дом", map = m.Rows() };
+        Common(home, "radio", 0, "archive", "nightlight", "chair", "photo", "sneakers", "kettle");
+        home.spawns['N'] = (x, y) => Npc("npc_cat", x, y, NpcCat);
+        home.spawns['y'] = (x, y) => Trigger("echo_home", x, y, EchoHome);
+        home.spawns['m'] = (x, y) => Trigger("mem_home", x, y, MemoryHome);
+        home.onEnter = HomeIntro;
+        areas["home"] = home;
+
         // ---------- БЕСКОНЕЧНЫЙ АРХИВ ----------
-        m = new MB(40, 15, '.');
-        m.F(0, 0, 40, 2, '#').F(0, 12, 40, 3, '#').Border();
-        m.F(1, 6, 38, 3, ',');
-        m.F(4, 3, 3, 1, '#').F(4, 10, 3, 1, '#').F(18, 3, 4, 1, '#').F(18, 10, 4, 1, '#').F(26, 3, 3, 1, '#').F(26, 10, 3, 1, '#');
-        m.P(9, 4, 'b').P(15, 10, 'b').P(23, 5, 'b').P(29, 9, 'b').P(33, 3, 'b');
-        m.Choke(12, '#', '1');
-        m.F(37, 2, 2, 10, '~');
-        m.P(3, 7, '@').P(7, 4, 'N').P(16, 4, 'S').P(30, 7, 'Z').P(35, 7, 'P');
+        m = new MB(66, 15, '.');
+        m.F(0, 0, 66, 2, '#').F(0, 12, 66, 3, '#').Border();
+        m.F(1, 6, 64, 3, ',');
+        foreach (var x in new[] { 4, 15, 23, 31, 39, 48, 53 }) { m.F(x, 3, 3, 1, '#'); m.F(x, 10, 3, 1, '#'); }
+        m.P(9, 4, 'b').P(16, 9, 'b').P(25, 5, 'b').P(33, 9, 'b').P(41, 5, 'b').P(50, 9, 'b');
+        // 1 Страница, 4 Карточка, 2 Закладка, 5 Пыль, 3 Штамп
+        m.Choke(12, '#', '1').Choke(20, '#', '4').Choke(28, '#', '2').Choke(36, '#', '5').Choke(44, '#', '3');
+        m.F(63, 2, 2, 10, '~');
+        m.P(3, 7, '@').P(7, 4, 'N').P(16, 5, 'S').P(40, 8, 's').P(56, 7, 'Z').P(61, 7, 'P');
         var arch = new Area { id = "archive", zone = "arch", music = "archive", title = "Бесконечный Архив", map = m.Rows() };
-        arch.spawns['1'] = (x, y) => Enemy("page", x, y);
+        Mobs(arch, "page", "bookmark", "stamp", "index", "dust");
         arch.spawns['S'] = SavePoint;
+        arch.spawns['s'] = SavePoint;
         arch.spawns['N'] = (x, y) => Npc("npc_arch", x, y, NpcArch);
         arch.spawns['Z'] = (x, y) => Trigger("finale", x, y, Finale);
         arch.onEnter = ArchiveIntro;
         areas["archive"] = arch;
     }
 
-    static void Common(Area a, string e1, string e2, string boss, int tape, string next)
+    // Забытые на карте: символы '1', '2', '3', '4' по порядку
+    static void Mobs(Area a, params string[] ids)
     {
-        a.spawns['1'] = (x, y) => Enemy(e1, x, y);
-        a.spawns['2'] = (x, y) => Enemy(e2, x, y);
+        for (int i = 0; i < ids.Length; i++)
+        {
+            string id = ids[i];
+            a.spawns[(char)('1' + i)] = (x, y) => Enemy(id, x, y);
+        }
+    }
+
+    // tape = 0 — в зоне нет кассеты
+    static void Common(Area a, string boss, int tape, string next, params string[] mobs)
+    {
+        Mobs(a, mobs);
         a.spawns['K'] = (x, y) => Enemy(boss, x, y);
         a.spawns['S'] = SavePoint;
         a.spawns['s'] = SavePoint;
-        a.spawns['T'] = (x, y) => S.Has("tape" + tape) ? null : new Ent
-        {
-            id = "tape" + tape, sprite = "tape", x = x, y = y, solid = false, floaty = true, onTouch = () => TapeScene(tape)
-        };
+        if (tape > 0)
+            a.spawns['T'] = (x, y) => S.Has("tape" + tape) ? null : new Ent
+            {
+                id = "tape" + tape, sprite = "tape", x = x, y = y, solid = false, floaty = true, onTouch = () => TapeScene(tape)
+            };
         a.spawns['E'] = (x, y) => new Ent { id = "exit", sprite = "exit", x = x, y = y + 2, solid = false, tw = 10, th = 20, onTouch = () => Go(next) };
     }
 
@@ -216,6 +256,28 @@ public static class Story
             case "token": return "Звяк!";
             case "merchant": return "Лавочка закрыта. Навсегда. И это хорошо.";
             case "page": return "Первая строчка уже есть. Дальше — твоя очередь.";
+            case "umbrella": return "Дождь кончился. А если нет — постоим вместе.";
+            case "bottle": return "Буль! Я ещё сплаваю. Вдруг кому-то тоже надо.";
+            case "seed": return "Я пускаю корни! Медленно, но звучно.";
+            case "scarecrow": return "Ворона опять уселась мне на шляпу. Это приятно.";
+            case "tv": return "Сейчас идут мультики. Посмотришь потом, ладно?";
+            case "claw": return "Кота береги. Пуговицу не отрывай.";
+            case "nightlight": return "Я свечу. Ровно-ровно.";
+            case "chair": return "Скрип. Это значит «садись, если хочешь».";
+            case "photo": return "Щёлк! Улыбнись, Ноа.";
+            case "radio": return "...тихо играет та самая песня...";
+            case "bookmark": return "Тринадцатая глава! Там пираты находят карту!";
+            case "stamp": return "Печать «ПОМНИТЬ» стоит. Проходите.";
+            case "gull": return "Кья! Мороженого нет? Ну и ладно. Просто посижу рядом.";
+            case "anchor": return "Лодка уплыла. А мне теперь легко-легко.";
+            case "snail": return "Сейчас... я... здесь...";
+            case "swing": return "Скри-и-ип! Это значит «покачайся ещё».";
+            case "ticket": return "Я выигрышный. Ты сам сказал.";
+            case "jukebox": return "Номер сорок два играет. Пританцовывай.";
+            case "sneakers": return "Топ-топ. Нам и на полке хорошо.";
+            case "kettle": return "Две чашки уже стоят на столе. Иди.";
+            case "index": return "Ты на своём месте. Буква «Н», третья карточка.";
+            case "dust": return "Я лежу тихо. Твои полки не трогаю.";
         }
         return "...";
     }
@@ -334,6 +396,11 @@ public static class Story
             case "merchant":
                 yield return Say("merchant", "Добро пожаловать в лавку «Если бы»!", "У меня есть именно то, что ты ищешь. Прошлое. Без царапин.");
                 break;
+            case "radio":
+                Gm.shake = 0.4f;
+                yield return Say("radio", "ПШ-Ш-Ш... ДЕВЯНОСТО ОДИН И СЕМЬ...", "...ТЫ ПЕРЕКЛЮЧИЛ. ТЫ. ПЕРЕКЛЮЧИЛ.");
+                if (Wd.skripFollow) yield return Say("skrip", "Это... магнитола из той машины.", "Ноа. Я ведь тоже кусочек тебя. Я знаю, что она сейчас скажет.", "Не верь ей. Ну... не сразу верь.");
+                break;
         }
     }
 
@@ -354,11 +421,38 @@ public static class Story
                 yield return Say("skrip", "Ноа... тебе не кажется, что туман стал серее?", "И музыка как будто... тише.");
             else if (n == 7 && S.Set2("erase7"))
                 yield return Say("skrip", "Я больше не буду шутить, ладно?", "Просто... иди.");
+            else if (n == 11 && S.Set2("erase11"))
+                yield return Say("skrip", "Ты считаешь их? Я — считаю.", "Одиннадцать.");
+            else if (n == 17 && S.Set2("erase17"))
+                yield return Say("skrip", "Половина, Ноа.", "Ты стёр половину всего, что от тебя осталось.");
+            else if (n == 25 && S.Set2("erase25"))
+                yield return Say("skrip", "...", "У меня крылья больше не шуршат. Ты заметил?");
         }
         if (id == "keeper" && r == BResult.Spared && sk)
             yield return Say("skrip", "Свет... Смотри, туман расходится!", "Первый шаг сделан, Ноа.");
         if (id == "thorn" && r == BResult.Spared && sk)
             yield return Say("skrip", "«Из-за меня он поехал»... Кто — он?", "Ноа, у тебя есть брат?");
+        if (id == "gull" && r == BResult.Spared && sk)
+            yield return Say("skrip", "Ха! Тим в шлёпанцах против чайки!", "Знаешь, что важно? Не всё, что тут лежит, — грустное.");
+        if (id == "kettle" && r == BResult.Spared && sk)
+            yield return Say("skrip", "...Мама.", "Ноа, она там совсем одна. В три часа ночи.", "Вот тебе и причина. Самая главная.");
+        if (id == "snail" && r == BResult.Spared && sk)
+            yield return Say("skrip", "«Спасибо за куртку». Вслух.", "Думаешь, он услышал? ...Я думаю, да.");
+        if (id == "bottle" && r == BResult.Spared && sk)
+            yield return Say("skrip", "Двадцать три подписи! Ноа, да ты популярный!", "...Видишь? Наверху ждут не только врачи.");
+        if (id == "seed" && r == BResult.Spared && sk)
+            yield return Say("skrip", "«Студия Тима»... Так вот откуда все эти кассеты.", "Он записывал жизнь. А мы её собираем обратно.");
+        if (id == "tv" && r == BResult.Spared && sk)
+            yield return Say("skrip", "Ты слышал? Там, в новостях.", "«Грузовик... на красный».", "Ноа... а если это было вообще не из-за тебя?");
+        if (id == "claw" && r == BResult.Spared && sk)
+            yield return Say("skrip", "Плюшевый кот с пуговицей вместо глаза.", "Кажется, он потом всё-таки выиграл его для тебя. В другой раз.\nЯ почти помню.");
+        if (id == "radio" && sk)
+        {
+            if (r == BResult.Spared)
+                yield return Say("skrip", "...Тихо стало.", "Знаешь, я каждую ночь думал, что это из-за радио.\nЯ ведь — ты. Значит, ты думал.", "Больше не думай. Ладно?");
+            else
+                yield return Say("skrip", "Тихо стало.", "Только почему-то не легче.");
+        }
     }
 
     // ===================== ТОЧКА СОХРАНЕНИЯ =====================
@@ -371,6 +465,7 @@ public static class Story
                 case "dock": line = "Туман пахнет морем и чернилами.\nЭто наполняет тебя НАДЕЖДОЙ."; break;
                 case "garden": line = "Кассеты-цветы тихо шуршат плёнкой.\nЭто наполняет тебя НАДЕЖДОЙ."; break;
                 case "neon": line = "Неон гудит колыбельную на одной ноте.\nЭто наполняет тебя НАДЕЖДОЙ."; break;
+                case "home": line = "Пахнет мамиными блинами и старыми обоями.\nЭто наполняет тебя НАДЕЖДОЙ."; break;
                 default: line = "Бесконечные полки. Где-то здесь хранится твоё имя.\nЭто наполняет тебя НАДЕЖДОЙ."; break;
             }
         Gm.music.Sfx("save");
@@ -628,7 +723,8 @@ public static class Story
         yield return Say("", "Он протягивает тебе последнюю кассету.\nНа ней написано: «ТИМ».");
         S.Set("tape4");
         S.Set("oculus_truth");
-        yield return Say("oculus2", "Я не могу её дослушать. Я пробовал. Много раз.", "Может, у тебя получится.\nИди в Архив. Я буду рядом.");
+        yield return Say("oculus2", "Я не могу её дослушать. Я пробовал. Много раз.", "Может, у тебя получится.",
+            "Только дорога в Архив идёт через наш дом.\nТам осталось то, чего я боюсь больше всего.", "Иди. Я буду рядом.");
         for (float t = 0; t < 1.2f; t += Time.deltaTime) { if (ent != null) ent.tint = new Color(1, 1, 1, 1 - t / 1.2f); yield return null; }
         Wd.Remove("oculus");
         if (Wd.skripFollow)
@@ -637,12 +733,106 @@ public static class Story
         Gm.music.Play(Wd.area.music, 1f);
     }
 
+    // ===================== АКТ 4: СТАРЫЙ ДОМ =====================
+    static IEnumerator HomeIntro()
+    {
+        yield return Say("", "Обои с бумажными ракетами.\nСкрипучий пол. Запах блинов.", "Ты знаешь это место. Ты знаешь его наизусть.");
+        if (Wd.skripFollow)
+            yield return Say("skrip", "Это... твой дом? Настоящий?", "Ну то есть не настоящий. Стигия его запомнила.\nЗначит, он для тебя очень важный.");
+        if (S.Has("oculus_truth"))
+        {
+            var o = new Ent { id = "oc", sprite = "oculus_face", x = Wd.pos.x + 40, y = Wd.pos.y - 6, solid = false, tint = new Color(1, 1, 1, 0) };
+            Wd.ents.Add(o);
+            for (float t = 0; t < 0.8f; t += Time.deltaTime) { o.tint = new Color(1, 1, 1, t / 0.8f * 0.7f); yield return null; }
+            yield return Say("oculus2", "Тут всё как в тот вечер.", "Мама до сих пор не убрала его кроссовки из прихожей.",
+                "Где-то здесь живёт то, из-за чего я не просыпаюсь.\nНе горе. Хуже.");
+            for (float t = 0; t < 0.8f; t += Time.deltaTime) { o.tint = new Color(1, 1, 1, 0.7f * (1 - t / 0.8f)); yield return null; }
+            Wd.Remove("oc");
+        }
+    }
+
+    static IEnumerator NpcCat()
+    {
+        if (S.erased.Count >= 3)
+        {
+            yield return Say("cat", "Ш-ш-ш!", "...");
+            yield return Say("", "Бублик выгибает спину и прячется под шкаф.\nОн тебя не узнаёт.");
+            yield break;
+        }
+        if (!S.Has("cat1"))
+        {
+            S.Set("cat1");
+            yield return Say("", "У двери сидит рыжий кот. Полупрозрачный, как всё здесь.", "Это Бублик. Ваш Бублик.");
+            yield return Say("cat", "Мр-р.", "Мр-р-р?");
+            yield return Say("", "Он смотрит не на тебя, а на дверь.\nОн ждёт, что сейчас войдёт кто-то высокий и почешет его за ухом.");
+            if (Wd.skripFollow) yield return Say("skrip", "Он ждёт Тима, да?", "Слушай... может, хотя бы ты его почешешь?");
+            yield break;
+        }
+        yield return Say("", "Ты чешешь Бублика за ухом.");
+        yield return Say("cat", "Мр-р-р-р-р.");
+        yield return Say("", "Он впервые отворачивается от двери.\nИ трётся о твою руку.");
+    }
+
+    static IEnumerator EchoHome()
+    {
+        var e = new Ent { id = "echo", sprite = "echo", x = Wd.pos.x + 64, y = Wd.pos.y - 30, solid = false };
+        Wd.ents.Add(e);
+        Gm.music.Play("echo", 0.8f);
+        yield return Say("echo", "Узнаёшь? Конечно, узнаёшь.", "Знаешь, что я умею, Ноа?\nЯ умею делать дом таким, каким он был ДО.",
+            "Там, за дверью кухни, он сидит за столом.\nЖуёт блин. Ворчит, что ты опять опоздал.");
+        yield return Gm.dlg.Ask("echo", "Хочешь заглянуть? Одним глазком.", "Нет", "Заглянуть");
+        if (Gm.dlg.Choice == 0)
+        {
+            yield return Say("echo", "Боишься, что не захочешь уходить?", "Правильно боишься.");
+        }
+        else
+        {
+            S.Set("echo_house_in");
+            Gm.music.Play("illusion", 0.6f);
+            yield return Say("", "Ты приоткрываешь дверь кухни.", "Тёплый свет. Три тарелки. За столом — высокий парень в куртке.");
+            yield return Gm.dlg.Memory("bro", "Эй, мелкий! Ужин стынет!");
+            yield return Gm.dlg.Memory("bro", "Эй, мелкий! Ужин стынет!");
+            Gm.music.pitchMul = 0.8f;
+            Gm.music.Play("oculus", 0.3f);
+            yield return Gm.dlg.Memory("bro", "Эй, мелкий! Ужин стынет!", "Эй, мелкий! Ужин стынет!");
+            Gm.music.pitchMul = 1f - Pix.Gray * 0.25f;
+            yield return Say("", "Он говорит одно и то же.\nОн не смотрит на тебя. Он смотрит сквозь.");
+            yield return Say("echo", "Видишь? Он будет здесь всегда.", "Говорить одно и то же. Вечно. Разве не чудесно?");
+            if (Wd.skripFollow) yield return Say("skrip", "Ноа. Это не он. Это пластинка, которую заело.", "Закрой дверь. Пожалуйста.");
+            yield return Say("", "Ты закрываешь дверь.");
+        }
+        Gm.music.Play("echo", 0.3f);
+        yield return Say("echo", "Дверь всегда будет открыта. Помни об этом.");
+        for (float t = 0; t < 1; t += Time.deltaTime) { e.tint = new Color(1, 1, 1, 1 - t); yield return null; }
+        Wd.Remove("echo");
+        Gm.music.Play(Wd.area.music, 1f);
+    }
+
+    // Воспоминание, ради которого Ноа стоило прийти домой: правда об аварии
+    static IEnumerator MemoryHome()
+    {
+        Gm.music.Stop(1f);
+        yield return Say("", "В прихожей на тумбочке стоит телефон.", "Он звонит. Беззвучно.", "Ты снимаешь трубку.");
+        yield return Gm.dlg.Memory("mom",
+            "Ноа, солнышко. Это мама.",
+            "Мне сегодня позвонили из полиции. Сказали, что нашли запись с камеры на перекрёстке.",
+            "Тот грузовик ехал на красный. Водитель уснул за рулём.",
+            "Тим ничего не мог сделать. Он даже не успел бы затормозить.",
+            "Ты слышишь? Ни он. Ни ты. Никто из вас не виноват.",
+            "...Я знаю, ты думаешь про радио. Ты всегда грызёшь себя за мелочи.",
+            "Радио ничего не решило. Это была просто песня, которую вы оба любили.");
+        S.Set("mem_redlight");
+        yield return Say("", "Гудки.", "Ты долго держишь трубку у уха.");
+        if (Wd.skripFollow) yield return Say("skrip", "...Ноа.", "Запомни это. Прямо сейчас — запомни.\nСкоро оно тебе понадобится.");
+        Gm.music.Play(Wd.area.music, 1.5f);
+    }
+
     // ===================== АРХИВ И ФИНАЛ =====================
     static IEnumerator ArchiveIntro()
     {
         if (!Wd.skripFollow) yield break;
         yield return Say("skrip", "Бесконечный Архив.\nЗдесь хранится всё, что было по-настоящему важно.");
-        if (S.erased.Count >= 8)
+        if (S.erased.Count >= 22)
             yield return Say("skrip", "...Тут всё серое. Раньше Архив был цветным, я помню.", "Ноа... что мы наделали?");
     }
 
@@ -662,7 +852,7 @@ public static class Story
         yield return Game.Wait(1f);
         if (S.AllErased) { yield return Screens.VoidPath(); yield break; }
 
-        var e = new Ent { id = "echo", sprite = "echo", x = 35 * 16 + 8, y = 6 * 16 + 14, solid = false };
+        var e = new Ent { id = "echo", sprite = "echo", x = 61 * 16 + 8, y = 6 * 16 + 14, solid = false };
         Wd.ents.Add(e);
         Gm.music.Play("echo", 1.5f);
         yield return Say("echo", "Ты дошёл. Никто не доходил так далеко.", "За мной — Выход. Дверь наверх.", "Но сначала послушай меня, Ноа.");
@@ -670,6 +860,12 @@ public static class Story
             yield return Say("echo", "Ты ведь уже всё знаешь. Про Тима. Про ту дорогу. Про 17:42.");
         else
             yield return Say("echo", "Ты ведь чувствуешь: наверху случилось что-то страшное.\nТебе не нужно знать, что именно.");
+        if (S.spared.Contains("radio"))
+            yield return Say("echo", "Ты даже Вину отпустил.", "Я думала, хоть она тебя удержит. Вина держит крепче всего.");
+        else if (S.erased.Contains("radio"))
+            yield return Say("echo", "Вину ты стёр. Умно.", "Только вместе с ней ушло всё, что ты к нему чувствовал. Разве нет?");
+        if (S.Has("echo_house_in"))
+            yield return Say("echo", "Помнишь тот дом? Где он звал тебя ужинать?\nОн может звать тебя вечно.");
         yield return Say("echo", "Я могу сделать этот мир идеальным.\nНикакой боли. Никаких кассет. Вечный праздник.",
             "Все, кого ты здесь встретил, будут рядом. Навсегда.");
         yield return Gm.dlg.Ask("echo", "Останься со мной, Ноа.", "Остаться", "Проснуться");

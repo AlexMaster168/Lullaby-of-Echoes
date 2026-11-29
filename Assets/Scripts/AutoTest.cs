@@ -75,7 +75,7 @@ public static class AutoTest
             Time.timeScale = 3;
             yield return WaitIdle();
             Time.timeScale = 1;
-            foreach (var id in new[] { "letter", "clock", "keeper", "tape", "hope", "thorn", "moth", "token", "merchant", "page" }) Gm.S.spared.Add(id);
+            foreach (var id in new[] { "letter", "clock", "keeper", "umbrella", "bottle", "tape", "hope", "thorn", "seed", "scarecrow", "moth", "token", "tv", "claw", "merchant", "nightlight", "chair", "photo", "radio", "page", "bookmark", "stamp", "gull", "anchor", "snail", "swing", "ticket", "jukebox", "sneakers", "kettle", "index", "dust" }) Gm.S.spared.Add(id);
             Gm.S.Set("tape4");
             Story.Run(Story.Go("garden"));
             yield return new WaitForSecondsRealtime(1);
@@ -158,16 +158,19 @@ public static class AutoTest
         yield return WaitIdle();
         yield return Shot("dock");
 
-        yield return Area(new[] { "N", "letter", "save", "y", "clock", "tape1", "x", "keeper" });
+        yield return Area(new[] { "N", "letter", "save", "y", "gull", "umbrella", "tape1", "clock", "x", "anchor", "bottle", "keeper" });
         yield return Exit();
         yield return Shot("garden");
-        yield return Area(new[] { "N", "tape", "y", "save", "hope", "tape2", "x", "thorn" });
+        yield return Area(new[] { "N", "tape", "y", "save", "snail", "seed", "tape2", "hope", "x", "swing", "scarecrow", "thorn" });
         yield return Exit();
         yield return Shot("neon");
-        yield return Area(new[] { "N", "moth", "tape3", "token", "save", "merchant", "oculus" });
+        yield return Area(new[] { "N", "moth", "tape3", "tv", "save", "token", "ticket", "claw", "jukebox", "merchant", "oculus" });
+        yield return Exit();
+        yield return Shot("home");
+        yield return Area(new[] { "N", "N", "nightlight", "y", "sneakers", "save", "chair", "kettle", "photo", "mem_home", "radio" });
         yield return Exit();
         yield return Shot("archive");
-        yield return Area(new[] { "N", "page", "save" });
+        yield return Area(new[] { "N", "page", "save", "index", "bookmark", "dust", "stamp" });
 
         Log($"Before finale: spared={string.Join(",", Gm.S.spared)} erased={string.Join(",", Gm.S.erased)} tapes={Story.TapeCount} skips={Gm.S.skips}");
         Gm.StartCoroutine(EndingShots());
@@ -224,7 +227,7 @@ public static class AutoTest
             if (s == "save") { yield return Talk(Wd.Find("save")); continue; }
             if (s == "y" || s == "x") { yield return Touch(Wd.ents.Find(e => e.id.StartsWith(s == "y" ? "echo_" : "oculus_"))?.id); continue; }
             if (Mode == "mixed" && s == "letter") Battle.EraseAll = true;
-            bool isEnemy = Wd.Find(s) != null && s != "save" && !s.StartsWith("tape");
+            bool isEnemy = Wd.Find(s) != null && s != "save" && !s.StartsWith("tape") && !s.StartsWith("mem_");
             if (isEnemy) Gm.StartCoroutine(BattleShots(s));
             yield return Touch(s);
             Battle.EraseAll = Mode == "erase";

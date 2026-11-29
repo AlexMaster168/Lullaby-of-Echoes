@@ -44,6 +44,29 @@ public static class Art
             case "e_merchant": return Merchant(f);
             case "e_page": return Page(f);
             case "e_oculus": return OculusBig(f);
+            case "e_umbrella": return Umbrella(f);
+            case "e_bottle": return Bottle(f);
+            case "e_seed": return Seed(f);
+            case "e_scarecrow": return Scarecrow(f);
+            case "e_tv": return Tv(f);
+            case "e_claw": return ClawMachine(f);
+            case "e_nightlight": return Nightlight(f);
+            case "e_chair": return Chair(f);
+            case "e_photo": return Photo(f);
+            case "e_radio": return Radio(f);
+            case "e_bookmark": return Bookmark(f);
+            case "e_stamp": return Stamp(f);
+            case "npc_cat": return Cat();
+            case "e_gull": return Gull(f);
+            case "e_anchor": return Anchor(f);
+            case "e_snail": return Snail(f);
+            case "e_swing": return Swing(f);
+            case "e_ticket": return Ticket(f);
+            case "e_jukebox": return Jukebox(f);
+            case "e_sneakers": return Sneakers(f);
+            case "e_kettle": return Kettle(f);
+            case "e_index": return IndexCard(f);
+            case "e_dust": return Dust(f);
             case "soul": return Soul();
             case "hospital0": return Hospital(false);
             case "hospital1": return Hospital(true);
@@ -525,6 +548,524 @@ public static class Art
         return c;
     }
 
+    // ---------- Тихий Причал ----------
+    static Canvas Umbrella(int f)
+    {
+        var c = new Canvas(34, 38);
+        Color32 cloth = C("4a6aa8"), cloth2 = C("3a5590"), rib = C("23304e"), handle = C("8a5a3a");
+        int sag = new[] { 0, 1, 2, 1 }[f];
+        // купол, наполовину опавший — одна сторона ниже
+        c.Ellipse(17, 15, 15, 10 - sag * 0.5f, (x, y) => ((x + 1) / 5) % 2 == 0 ? cloth : cloth2);
+        c.Rect(0, 15, 34, 12, Clear);
+        for (int i = 0; i < 5; i++) c.Ellipse(5 + i * 6, 15 + (i > 2 ? sag : 0), 3.4f, 2.2f, cloth2);
+        c.Shade();
+        c.Line(17, 0, 17, 32, rib);
+        c.Line(7, 9, 4, 17 + sag, rib); // погнутая спица
+        c.Rect(16, 30, 2, 5, handle); c.Line(16, 35, 13, 35, handle); c.Set(12, 34, handle);
+        // грустные глаза и слеза
+        c.Line(10, 8, 13, 9, Ink); c.Line(24, 8, 21, 9, Ink);
+        if (f == 3) { c.Line(11, 11, 13, 11, Ink); c.Line(21, 11, 23, 11, Ink); }
+        else { c.Rect(11, 10, 2, 2, Ink); c.Rect(21, 10, 2, 2, Ink); }
+        c.Set(11, 13 + f % 2, C("80b0ff"));
+        // капли с краёв
+        c.Set(4, 19 + f, C("80b0ff")); c.Set(30, 21 - f % 2, C("80b0ff")); c.Set(22, 23 + f % 3, C("80b0ff"));
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Bottle(int f)
+    {
+        var c = new Canvas(32, 38);
+        Color32 glass = C("4f8f72"), glass2 = C("8ad0b0"), cork = C("b08050"), paper = C("efe6d0"), sea = C("3a6aa0");
+        int bob = f % 2;
+        c.Ellipse(16, 22 + bob, 9, 10, glass);
+        c.Rect(13, 6 + bob, 6, 8, glass);
+        c.Shade(1.25f, 0.8f);
+        c.Rect(12, 2 + bob, 8, 4, cork); c.Set(13, 3 + bob, C("d0a070"));
+        // свёрнутая записка
+        c.Rect(13, 15 + bob, 7, 10, paper);
+        c.Line(14, 17 + bob, 18, 17 + bob, C("a09070")); c.Line(14, 20 + bob, 17, 20 + bob, C("a09070"));
+        c.Set(18, 22 + bob, C("e07040"));
+        c.Line(9, 16 + bob, 9, 26 + bob, glass2);
+        // глаза
+        if (f == 3) { c.Line(11, 28 + bob, 13, 28 + bob, Ink); c.Line(19, 28 + bob, 21, 28 + bob, Ink); }
+        else { c.Rect(11, 27 + bob, 2, 2, Ink); c.Rect(19, 27 + bob, 2, 2, Ink); c.Set(11, 27 + bob, C("e0fff0")); c.Set(19, 27 + bob, C("e0fff0")); }
+        c.Outline(C("16302a"));
+        // волны
+        for (int x = 0; x < 32; x += 6) { int y = 35 + ((x / 6 + f) % 2); c.Line(x, y, x + 3, y - 1, sea); }
+        return c;
+    }
+
+    // ---------- Забытый Сад ----------
+    static Canvas Seed(int f)
+    {
+        var c = new Canvas(32, 36);
+        Color32 shell = C("8a6a3a"), shell2 = C("5e4226"), sprout = C("7ac050"), leaf = C("5aa040");
+        c.Ellipse(16, 25, 10, 9, shell);
+        c.Tri(7, 22, 25, 22, 16, 11, shell);
+        c.Shade();
+        c.Line(12, 15, 15, 19, shell2); c.Line(15, 19, 13, 23, shell2);
+        int sw = new[] { 0, 1, 0, -1 }[f];
+        c.Line(16, 12, 16 + sw, 4, sprout); c.Line(17, 12, 17 + sw, 5, sprout);
+        c.Ellipse(20 + sw, 4, 3.5f, 1.6f, sprout); c.Ellipse(12 + sw, 6, 3.5f, 1.6f, leaf);
+        // нотка на листке — мечта о студии
+        c.Set(22 + sw, 1, C("fff0a0")); c.Set(22 + sw, 2, C("fff0a0")); c.Set(21 + sw, 3, C("fff0a0"));
+        if (f == 3) { c.Line(11, 26, 13, 26, Ink); c.Line(19, 26, 21, 26, Ink); }
+        else { c.Rect(11, 25, 2, 2, Ink); c.Rect(19, 25, 2, 2, Ink); c.Set(11, 25, C("f8f0e0")); c.Set(19, 25, C("f8f0e0")); }
+        c.Set(10, 28, C("d08070")); c.Set(22, 28, C("d08070"));
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Scarecrow(int f)
+    {
+        var c = new Canvas(42, 50);
+        Color32 pole = C("6a4a2a"), burlap = C("c8a870"), shirt = C("8a3a3a"), shirt2 = C("6a2a2a"), straw = C("e0c060"), hat = C("4a3a2a");
+        int ar = new[] { 0, -1, 0, 1 }[f];
+        c.Rect(19, 22, 4, 28, pole);
+        Func<int, int, Color32> plaid = (x, y) => ((x / 4 + y / 4) % 2 == 0) ? shirt : shirt2;
+        c.Rect(5, 22 + ar, 32, 6, plaid);
+        c.Rect(13, 22, 16, 16, plaid);
+        c.Rect(15, 29, 4, 4, C("6a7aa0"));
+        c.Circle(21, 14, 7, burlap);
+        c.Rect(9, 7, 24, 2, hat); c.Rect(14, 0, 14, 7, hat);
+        c.Rect(14, 5, 14, 1, C("a03a3a"));
+        c.Shade();
+        // соломенные кисти и низ
+        c.Line(5, 24 + ar, 0, 20 + ar * 2, straw); c.Line(5, 25 + ar, 0, 25 + ar, straw); c.Line(5, 26 + ar, 1, 30 + ar * 2, straw);
+        c.Line(36, 24 + ar, 41, 20 + ar * 2, straw); c.Line(36, 25 + ar, 41, 25 + ar, straw); c.Line(36, 26 + ar, 40, 30 + ar * 2, straw);
+        for (int x = 14; x < 29; x += 3) c.Line(x, 38, x + (x % 2 == 0 ? -1 : 1), 42, straw);
+        // пришитое лицо
+        c.Line(16, 12, 18, 14, Ink); c.Line(18, 12, 16, 14, Ink);
+        c.Line(24, 12, 26, 14, Ink); c.Line(26, 12, 24, 14, Ink);
+        c.Line(16, 17, 26, 17, C("8a6a40"));
+        for (int x = 16; x <= 26; x += 2) c.Set(x, f % 2 == 0 ? 18 : 16, Ink);
+        c.Outline(Ink);
+        return c;
+    }
+
+    // ---------- Неоновый Архипелаг ----------
+    static Canvas Tv(int f)
+    {
+        var c = new Canvas(36, 38);
+        Color32 body = C("6a4a3a"), body2 = C("4a3226"), screen = C("1e2c2c"), knob = C("c0a060"), ant = C("a8a8b0");
+        c.Line(14, 9, 8, 1 + f % 2, ant); c.Line(21, 9, 27, 0 + (f + 1) % 2, ant);
+        c.Set(8, 1 + f % 2, C("ff4fd8")); c.Set(27, (f + 1) % 2, C("40e0ff"));
+        c.Rect(3, 9, 30, 22, body);
+        c.Shade();
+        c.Rect(6, 12, 19, 16, screen);
+        var r = new System.Random(f * 17 + 3);
+        for (int i = 0; i < 55; i++) { byte g = (byte)r.Next(60, 200); c.Set(r.Next(6, 25), r.Next(12, 28), new Color32(g, g, (byte)Mathf.Min(255, g + 30), 255)); }
+        c.Rect(6, 12 + (f * 4) % 16, 19, 1, C("8ae0e0")); // бегущая полоса
+        if (f == 3) { c.Line(10, 18, 12, 18, C("f0f0f0")); c.Line(18, 18, 20, 18, C("f0f0f0")); }
+        else { c.Rect(10, 17, 3, 3, C("f0f0f0")); c.Set(11, 18, Ink); c.Rect(18, 17, 3, 3, C("f0f0f0")); c.Set(19, 18, Ink); }
+        c.Line(12, 23, 18, 23, C("f0f0f0")); c.Set(11, 22, C("f0f0f0")); c.Set(19, 22, C("f0f0f0"));
+        c.Circle(29, 15, 1.6f, knob); c.Circle(29, 20, 1.6f, knob);
+        for (int y = 24; y < 29; y += 2) c.Line(27, y, 31, y, body2);
+        c.Line(7, 31, 5, 37, body2); c.Line(28, 31, 30, 37, body2);
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas ClawMachine(int f)
+    {
+        var c = new Canvas(36, 52);
+        Color32 frame = C("d03a6a"), frame2 = C("9a2a50"), glass = C("221a38"), neon = C("40e0ff"), metal = C("c8c8d0");
+        c.Rect(3, 0, 30, 7, frame);
+        c.Rect(3, 7, 2, 27, frame); c.Rect(31, 7, 2, 27, frame);
+        c.Rect(5, 7, 26, 27, glass);
+        c.Rect(3, 34, 30, 17, (x, y) => ((x / 3) % 2 == 0) ? frame : frame2);
+        c.Shade(1.2f, 0.8f);
+        c.Rect(5, 2, 26, 2, f % 2 == 0 ? neon : C("ff4fd8"));
+        // игрушки на дне, среди них — тот самый кот
+        c.Circle(10, 31, 3, C("e0a0b8")); c.Circle(25, 31, 3, C("a0d0e0")); c.Circle(17, 30, 3.5f, C("f0a050"));
+        c.Tri(14, 28, 16, 28, 14, 25, C("f0a050")); c.Tri(18, 28, 20, 28, 20, 25, C("f0a050"));
+        c.Set(16, 30, Ink); c.Set(19, 30, Ink);
+        // клешня ходит вверх-вниз
+        int cy = new[] { 9, 13, 18, 13 }[f];
+        c.Line(18, 7, 18, cy, metal);
+        c.Rect(16, cy, 5, 2, metal);
+        int open = f == 2 ? 0 : 1;
+        c.Line(16, cy + 2, 15 - open, cy + 5, metal); c.Line(20, cy + 2, 21 + open, cy + 5, metal);
+        c.Line(7, 9, 7, 16, C("4a4070"));
+        // глаза-лампочки и щель для жетонов
+        c.Rect(8, 38, 3, 3, C("ffe060")); c.Set(9, 39, Ink);
+        c.Rect(15, 38, 3, 3, C("ffe060")); c.Set(16, 39, Ink);
+        c.Line(9, 44, 17, 44, Ink); c.Set(8, 43, Ink); c.Set(18, 43, Ink);
+        c.Rect(24, 38, 4, 7, C("15101f")); c.Set(25, 39, C("e0b040"));
+        c.Outline(C("0a0010"));
+        return c;
+    }
+
+    // ---------- Старый Дом ----------
+    static Canvas Nightlight(int f)
+    {
+        var c = new Canvas(30, 38);
+        Color32 glow = f % 2 == 0 ? C("fff4a0") : C("ffd860"), plug = C("a0a0a8");
+        c.Rect(11, 29, 8, 6, plug);
+        c.Rect(12, 35, 2, 3, C("d0d0d8")); c.Rect(16, 35, 2, 3, C("d0d0d8"));
+        c.Circle(14, 15, 12, glow);
+        c.Circle(20, 11, 10, Clear);
+        c.Shade(1.15f, 0.85f);
+        // сонные глаза
+        if (f == 1) { c.Rect(6, 12, 2, 2, Ink); c.Rect(6, 20, 2, 2, Ink); }
+        else { c.Line(5, 13, 8, 13, Ink); c.Line(5, 21, 8, 21, Ink); }
+        c.Set(9, 17, C("e0a070"));
+        c.Outline(C("5a4a20"));
+        // звёздочки вокруг
+        int[] sx = { 24, 26, 21 }, sy = { 22, 6, 30 };
+        for (int i = 0; i < 3; i++)
+        {
+            if ((f + i) % 3 == 0) continue;
+            c.Set(sx[i], sy[i], C("fff4a0")); c.Set(sx[i] - 1, sy[i], C("fff4a0")); c.Set(sx[i] + 1, sy[i], C("fff4a0"));
+            c.Set(sx[i], sy[i] - 1, C("fff4a0")); c.Set(sx[i], sy[i] + 1, C("fff4a0"));
+        }
+        return c;
+    }
+
+    static Canvas Chair(int f)
+    {
+        var c = new Canvas(32, 42);
+        Color32 wood = C("a0703a"), wood2 = C("7a5028"), cap = C("3a5a9a");
+        int tilt = f == 1 ? 1 : f == 3 ? -1 : 0;
+        c.Rect(7, 4, 3, 21, wood); c.Rect(22, 4, 3, 21, wood);
+        c.Rect(7, 3, 18, 6, wood);
+        c.Rect(10, 12, 12, 2, wood2); c.Rect(10, 17, 12, 2, wood2);
+        c.Rect(5, 24, 24, 4, wood);
+        c.Rect(6, 28, 3, 12 - Mathf.Max(0, tilt), wood2); c.Rect(25, 28, 3, 12 - Mathf.Max(0, -tilt), wood2);
+        c.Rect(11, 28, 2, 9, wood2); c.Rect(20, 28, 2, 9, wood2);
+        c.Shade();
+        // кепка «ЗВУК» на спинке
+        c.Ellipse(8, 3, 4.5f, 2.5f, cap); c.Rect(8, 4, 6, 1, C("2a4070"));
+        c.Set(7, 2, C("e0e0e0"));
+        // глаза на верхней перекладине
+        if (f == 2) { c.Line(11, 6, 13, 6, Ink); c.Line(19, 6, 21, 6, Ink); }
+        else { c.Rect(11, 5, 2, 2, Ink); c.Rect(19, 5, 2, 2, Ink); }
+        c.Line(14, 8, 18, 8, C("5a3a18"));
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Photo(int f)
+    {
+        var c = new Canvas(34, 36);
+        Color32 frame = C("ece4d4"), sky = C("8ab0d0"), sea = C("4a7ab0"), sand = C("e0c890");
+        int lean = new[] { 0, 1, 0, -1 }[f];
+        c.Rect(3, 4, 28, 26, frame);
+        c.Rect(6, 7, 22, 11, sky); c.Rect(6, 18, 22, 3, sea); c.Rect(6, 21, 22, 4, sand);
+        c.Shade(1.08f, 0.88f);
+        // мама, Тим в той самой куртке, маленький Ноа
+        c.Rect(9, 16, 3, 7, C("c05a7a")); c.Circle(10.5f, 14, 2, C("f2c9a0"));
+        c.Rect(15, 13, 4, 10, C("b5553c")); c.Circle(17, 11, 2.2f, C("ece4dc"));
+        var r = new System.Random(f + 21);
+        for (int i = 0; i < 6; i++) c.Set(15 + r.Next(0, 5), 9 + r.Next(0, 4), C("f8f4f0")); // лицо выцветает
+        c.Rect(22, 18, 3, 5, C("3b4a6b")); c.Circle(23.5f, 16.5f, 1.8f, C("f2c9a0"));
+        c.Circle(17, 3, 2.5f, C("e04040")); c.Set(16, 1, C("50a040"));
+        // загнутый уголок
+        c.Tri(26, 30, 31, 30, 31, 25, Clear);
+        c.Tri(26, 30, 31, 25, 26, 25, C("c8c0b0"));
+        if (f == 3) { c.Line(10, 27, 12, 27, Ink); c.Line(20, 27, 22, 27, Ink); }
+        else { c.Rect(10 + lean, 26, 2, 2, Ink); c.Rect(20 + lean, 26, 2, 2, Ink); }
+        c.Rect(13, 33, 2, 3, frame); c.Rect(20, 33, 2, 3, frame); c.Rect(13, 30, 2, 3, frame); c.Rect(20, 30, 2, 3, frame);
+        c.Outline(C("4a4038"));
+        return c;
+    }
+
+    // Босс ВИНА: автомагнитола с застывшими 17:42
+    static Canvas Radio(int f)
+    {
+        var c = new Canvas(52, 48);
+        Color32 body = C("3a3a46"), body2 = C("2a2a34"), dial = C("ffb030"), disp = C("1a0808"), red = C("ff3040"), chrome = C("c8c8d4");
+        int t = new[] { 0, 1, 0, -1 }[f];
+        c.Line(42, 14, 48 + t * 2, 0, chrome); c.Set(48 + t * 2, 0, red);
+        c.Rect(11, 6, 30, 3, chrome); c.Rect(11, 6, 3, 8, chrome); c.Rect(38, 6, 3, 8, chrome);
+        c.Rect(2, 13, 48, 30, (x, y) => (y % 4 == 0) ? body2 : body);
+        c.Shade();
+        // динамики-глаза пульсируют в такт
+        float pr = f % 2 == 0 ? 3f : 4.2f;
+        c.Circle(13, 31, 8, body2); c.Ring(13, 31, 8, 1, chrome);
+        c.Circle(39, 31, 8, body2); c.Ring(39, 31, 8, 1, chrome);
+        c.Circle(13, 31, pr, red); c.Circle(39, 31, pr, red);
+        c.Set(12, 30, C("ffd0d0")); c.Set(38, 30, C("ffd0d0"));
+        c.Line(4, 19, 16, 23, Ink); c.Line(48, 19, 36, 23, Ink);
+        // дисплей: 17:42 — четыре «цифры»
+        c.Rect(18, 16, 16, 7, disp);
+        int[] dx = { 19, 23, 28, 31 };
+        foreach (var x in dx) { c.Rect(x, 17, 2, 5, red); c.Set(x, 19, disp); }
+        c.Set(26, 18, red); c.Set(26, 20, red);
+        // шкала частот со стрелкой
+        c.Rect(18, 25, 16, 3, C("2a1810"));
+        c.Line(20 + f * 3, 24, 20 + f * 3, 28, dial);
+        for (int i = 0; i < 4; i++) c.Rect(19 + i * 4, 37, 3, 3, i == f ? dial : chrome);
+        // провод
+        c.Line(26, 43, 23, 46, C("15151a")); c.Line(23, 46, 28, 47, C("15151a"));
+        c.Outline(Ink);
+        return c;
+    }
+
+    // ---------- Бесконечный Архив ----------
+    static Canvas Bookmark(int f)
+    {
+        var c = new Canvas(26, 42);
+        Color32 rib = C("a03050"), gold = C("e0b040"), cover = C("3a5a7a");
+        int sw = new[] { 0, 1, 0, -1 }[f];
+        c.Rect(1, 0, 24, 8, cover); c.Rect(1, 6, 24, 2, C("f0e8d8"));
+        c.Rect(9, 8, 8, 25, rib);
+        c.Rect(9 + sw, 32, 8, 7, rib);
+        c.Tri(10 + sw, 39, 16 + sw, 39, 13 + sw, 35, Clear);
+        c.Shade();
+        c.Line(21, 8, 22 + sw, 16, gold); c.Circle(22 + sw, 17, 1.6f, gold);
+        c.Line(4, 3, 10, 3, gold);
+        if (f == 3) { c.Line(10, 15, 11, 15, Ink); c.Line(14, 15, 15, 15, Ink); }
+        else { c.Rect(10, 14, 2, 2, Ink); c.Rect(14, 14, 2, 2, Ink); }
+        c.Line(11, 18, 14, 18, C("60182a"));
+        c.Line(11, 23, 15, 23, gold); c.Line(11, 26, 14, 26, gold);
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Stamp(int f)
+    {
+        var c = new Canvas(34, 42);
+        Color32 wood = C("8a5a3a"), wood2 = C("6a4028"), metal = C("a0a0a8"), rubber = C("c02030");
+        int up = new[] { 0, -2, -4, -2 }[f];
+        c.Circle(17, 6 + up, 5, wood);
+        c.Rect(14, 10 + up, 6, 8, wood2);
+        c.Rect(5, 18 + up, 24, 11, wood);
+        c.Shade();
+        c.Rect(5, 27 + up, 24, 3, metal);
+        c.Rect(4, 30 + up, 26, 4, rubber);
+        // строгие очки
+        c.Ring(12, 22 + up, 3, 1, Ink); c.Ring(22, 22 + up, 3, 1, Ink); c.Line(15, 22 + up, 19, 22 + up, Ink);
+        c.Set(12, 22 + up, Ink); c.Set(22, 22 + up, Ink);
+        c.Line(13, 26 + up, 21, 26 + up, C("3a2010"));
+        c.Outline(Ink);
+        if (f == 0) c.Ellipse(17, 38, 13, 2.5f, C("801020")); // клякса от удара
+        return c;
+    }
+
+    static Canvas Cat()
+    {
+        var c = new Canvas(16, 24);
+        Color32 fur = C("d09050"), fur2 = C("a86a34");
+        c.Ellipse(8, 17, 6, 6, fur);
+        c.Circle(8, 9, 4.5f, fur);
+        c.Tri(4, 7, 7, 7, 4, 2, fur); c.Tri(9, 7, 12, 7, 12, 2, fur);
+        c.Line(13, 21, 15, 15, fur); c.Line(14, 21, 15, 17, fur);
+        c.Line(6, 13, 6, 16, fur2); c.Line(10, 13, 10, 16, fur2); c.Line(8, 5, 8, 6, fur2);
+        c.Shade();
+        c.Set(6, 9, Ink); c.Set(10, 9, Ink); c.Set(8, 11, C("e08080"));
+        c.Rect(5, 22, 2, 1, C("f0d0b0")); c.Rect(9, 22, 2, 1, C("f0d0b0"));
+        c.Outline(Pix.Shade(fur, 0.4f));
+        return c;
+    }
+
+    // ================= ЕЩЁ ЗАБЫТЫЕ =================
+    static Canvas Gull(int f)
+    {
+        var c = new Canvas(38, 32);
+        Color32 white = C("f0f0ec"), gray = C("a8b0b8"), beak = C("f0b030"), leg = C("e09040");
+        int wy = new[] { 0, -5, -8, -5 }[f];
+        c.Tri(14, 14, 3, 10 + wy, 16, 18, gray); c.Tri(24, 14, 35, 10 + wy, 22, 18, gray);
+        c.Line(3, 10 + wy, 1, 9 + wy, Ink); c.Line(35, 10 + wy, 37, 9 + wy, Ink);
+        c.Ellipse(19, 18, 8, 6, white);
+        c.Circle(19, 10, 5, white);
+        c.Shade();
+        c.Tri(23, 10, 23, 13, 30, 12, beak); c.Set(29, 13, C("e04020"));
+        c.Rect(19, 8, 2, 2, Ink); c.Line(17, 6, 21, 7, Ink); // хитрая бровь
+        c.Line(16, 24, 15, 29, leg); c.Line(22, 24, 23, 29, leg);
+        c.Line(13, 29, 17, 29, leg); c.Line(21, 29, 25, 29, leg);
+        c.Outline(C("3a4048"));
+        if (f == 2) c.Ellipse(6, 26, 3, 2, C("f8e0c0")); // крошка пломбира
+        return c;
+    }
+
+    static Canvas Anchor(int f)
+    {
+        var c = new Canvas(34, 42);
+        Color32 iron = C("6a5a50"), rust = C("a0583a"), chain = C("8a8a90");
+        int sw = new[] { 0, 1, 0, -1 }[f];
+        for (int i = 0; i < 4; i++) c.Ring(17 + sw, 1.5f + i * 2.5f, 1.4f, 1, chain);
+        c.Ring(17, 11, 3.5f, 1.5f, iron);
+        c.Rect(15, 14, 4, 20, iron);
+        c.Rect(8, 17, 18, 3, iron);
+        c.Ring(17, 26, 13, 3, iron);
+        c.Rect(2, 12, 30, 14, Clear);
+        c.Rect(15, 14, 4, 20, iron); c.Rect(8, 17, 18, 3, iron);
+        c.Tri(1, 27, 7, 23, 6, 31, iron); c.Tri(33, 27, 27, 23, 28, 31, iron);
+        c.Shade();
+        c.Speckle(f + 3, 0.12f, rust);
+        c.Rect(13, 21, 2, 2, Ink); c.Rect(19, 21, 2, 2, Ink);
+        c.Line(13, 25, 20, 25, Ink);
+        c.Line(25, 30, 27, 36 + f % 2, C("3a7a4a")); c.Line(9, 32, 8, 38 - f % 2, C("3a7a4a")); // водоросли
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Snail(int f)
+    {
+        var c = new Canvas(40, 30);
+        Color32 shell = C("c08a5a"), shell2 = C("8a5a3a"), body = C("b8c890"), body2 = C("98a870");
+        int st = f % 2;
+        c.Ellipse(20, 25, 16, 4, body);
+        c.Rect(30 + st, 14, 5, 12, body);
+        c.Line(31 + st, 14, 29 + st, 7, body2); c.Line(34 + st, 14, 36 + st, 7, body2);
+        c.Circle(23, 15, 10, shell);
+        c.Shade();
+        c.Ring(23, 15, 7, 1, shell2); c.Ring(23, 15, 4, 1, shell2); c.Set(23, 15, shell2);
+        c.Circle(29 + st, 6, 1.6f, Ink); c.Circle(36 + st, 6, 1.6f, Ink);
+        c.Set(29 + st, 5, C("ffffff")); c.Set(36 + st, 5, C("ffffff"));
+        c.Line(31 + st, 20, 33 + st, 20, C("5a6a40"));
+        c.Outline(C("3a3020"));
+        c.Line(0, 29, 6 + f, 29, C("d0e0f0")); // блестящий след
+        return c;
+    }
+
+    static Canvas Swing(int f)
+    {
+        var c = new Canvas(40, 46);
+        Color32 frame = C("6a7a8a"), rope = C("a8a090"), seat = C("a0703a");
+        int sx = new[] { 0, 4, 0, -4 }[f];
+        c.Rect(2, 2, 36, 3, frame);
+        c.Line(4, 4, 1, 45, frame); c.Line(5, 4, 2, 45, frame);
+        c.Line(36, 4, 39, 45, frame); c.Line(35, 4, 38, 45, frame);
+        c.Line(13, 5, 13 + sx, 32, rope); c.Line(27, 5, 27 + sx, 32, rope);
+        c.Rect(10 + sx, 32, 20, 4, seat);
+        c.Shade();
+        if (f == 2) { c.Line(15 + sx, 33, 17 + sx, 33, Ink); c.Line(23 + sx, 33, 25 + sx, 33, Ink); }
+        else { c.Rect(15 + sx, 33, 2, 2, Ink); c.Rect(23 + sx, 33, 2, 2, Ink); }
+        c.Line(18 + sx, 34, 22 + sx, 34, C("6a4020"));
+        c.Set(13 + sx, 33, C("e8c8a0")); // «Т+Н»
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Ticket(int f)
+    {
+        var c = new Canvas(34, 34);
+        Color32 paper = C("f8e870"), paper2 = C("e8c850"), silver = C("b8b8c8"), red = C("e04060");
+        int hop = new[] { 0, -2, -3, -2 }[f];
+        c.Rect(3, 6 + hop, 28, 20, paper);
+        for (int x = 3; x < 31; x += 4) { c.Set(x, 6 + hop, Clear); c.Set(x, 25 + hop, Clear); }
+        c.Shade(1.1f, 0.85f);
+        c.Rect(6, 9 + hop, 22, 3, red);
+        c.Rect(7, 14 + hop, 20, 7, silver);
+        var r = new System.Random(f + 40);
+        for (int i = 0; i < 10; i++) c.Set(7 + r.Next(0, 20), 14 + hop + r.Next(0, 7), C("e0e0f0"));
+        c.Rect(18, 15 + hop, 7, 5, paper2); c.Set(20, 17 + hop, Ink); c.Set(22, 17 + hop, Ink);
+        c.Rect(10, 22 + hop, 2, 2, Ink); c.Rect(22, 22 + hop, 2, 2, Ink);
+        c.Line(9, 29 + hop, 9, 32, C("a09030")); c.Line(25, 29 + hop, 25, 32, C("a09030"));
+        c.Outline(C("6a5010"));
+        return c;
+    }
+
+    static Canvas Jukebox(int f)
+    {
+        var c = new Canvas(36, 50);
+        Color32 wood = C("7a3a5a"), wood2 = C("5a2a40"), chrome = C("d0d0e0"), glow = f % 2 == 0 ? C("ff4fd8") : C("40e0ff");
+        c.Ellipse(18, 14, 16, 14, wood);
+        c.Rect(2, 14, 32, 34, wood);
+        c.Rect(2, 14, 32, 34, (x, y) => ((x / 4) % 2 == 0) ? wood : wood2);
+        c.Shade();
+        c.Ellipse(18, 14, 12, 10, C("1a1028"));
+        c.Ring(18, 14, 12, 1, glow);
+        // вращающаяся пластинка-глаз
+        c.Circle(18, 15, 6, C("2a2a2a")); c.Circle(18, 15, 2, C("e0b040"));
+        int[] ox = { 0, 3, 0, -3 }, oy = { -3, 0, 3, 0 };
+        c.Set(18 + ox[f], 15 + oy[f], C("ffffff"));
+        c.Rect(6, 28, 24, 6, chrome);
+        for (int i = 0; i < 6; i++) c.Rect(7 + i * 4, 29, 2, 4, i == f ? glow : C("8a8aa0"));
+        for (int y = 37; y < 46; y += 2) c.Line(7, y, 28, y, C("3a1a2a"));
+        c.Line(10, 24, 13, 25, Ink); c.Line(26, 24, 23, 25, Ink); // грустные брови
+        c.Outline(C("0a0010"));
+        return c;
+    }
+
+    static Canvas Sneakers(int f)
+    {
+        var c = new Canvas(40, 28);
+        Color32 white = C("f0f0f0"), red = C("d04040"), sole = C("c8c0b0"), lace = C("e8e8e8");
+        for (int k = 0; k < 2; k++)
+        {
+            int ox = k * 19, hop = (f + k * 2) % 4 == 1 ? -3 : 0;
+            c.Rect(1 + ox, 14 + hop, 17, 8, white);
+            c.Rect(1 + ox, 9 + hop, 8, 6, white);
+            c.Ellipse(14 + ox, 17 + hop, 5, 4, white);
+            c.Rect(1 + ox, 21 + hop, 18, 3, sole);
+            c.Line(4 + ox, 16 + hop, 14 + ox, 19 + hop, red);
+            c.Set(5 + ox, 12 + hop, lace); c.Set(7 + ox, 12 + hop, lace);
+            c.Line(7 + ox, 12 + hop, 10 + ox, 7 + hop + (f % 2), lace); // развязанный шнурок
+            c.Rect(12 + ox, 15 + hop, 2, 2, Ink); c.Set(12 + ox, 15 + hop, C("ffffff"));
+        }
+        c.Shade();
+        c.Outline(Ink);
+        return c;
+    }
+
+    static Canvas Kettle(int f)
+    {
+        var c = new Canvas(36, 40);
+        Color32 body = C("d05a40"), body2 = C("a03a2a"), chrome = C("d8d8e0"), steam = C("f0f0f8");
+        c.Ellipse(18, 27, 13, 11, body);
+        c.Rect(13, 13, 10, 5, body2);
+        c.Circle(18, 12, 2, Ink);
+        c.Tri(29, 24, 29, 30, 35, 19, body);
+        c.Ring(18, 15, 9, 1.5f, chrome);
+        c.Rect(6, 15, 24, 9, Clear);
+        c.Ellipse(18, 27, 13, 11, body);
+        c.Tri(29, 24, 29, 30, 35, 19, body);
+        c.Shade();
+        c.Rect(13, 14, 10, 4, body2);
+        c.Rect(5, 36, 26, 2, C("3a3a44"));
+        // встревоженные глаза
+        c.Rect(12, 25, 3, 3, C("ffffff")); c.Set(13, 26, Ink); c.Rect(21, 25, 3, 3, C("ffffff")); c.Set(22, 26, Ink);
+        c.Line(11, 23, 14, 22, Ink); c.Line(25, 23, 22, 22, Ink);
+        c.Ellipse(18, 32, 2, 1.5f + f % 2, Ink);
+        c.Outline(Ink);
+        // пар
+        for (int i = 0; i < 3; i++) c.Circle(34 - ((f + i) % 3), 15 - i * 5 - f % 2, 1.8f + i * 0.4f, steam);
+        return c;
+    }
+
+    static Canvas IndexCard(int f)
+    {
+        var c = new Canvas(36, 30);
+        Color32 card = C("f4ecd8"), line = C("c0b0a0"), red = C("c04040"), tab = C("8ab0d0");
+        int tilt = f % 2;
+        c.Rect(2, 5 + tilt, 32, 22, card);
+        c.Rect(24, 1 + tilt, 8, 5, tab);
+        c.Shade(1.06f, 0.88f);
+        c.Line(4, 9 + tilt, 31, 9 + tilt, red);
+        for (int y = 13; y < 26; y += 3) c.Line(4, y + tilt, 31, y + tilt, line);
+        c.Line(5, 7 + tilt, 9, 7 + tilt, C("404040")); // «НОА»
+        c.Circle(17, 3 + tilt, 1.4f, C("606060")); // дырочка
+        if (f == 3) { c.Line(10, 17, 12, 17, Ink); c.Line(23, 17, 25, 17, Ink); }
+        else { c.Rect(10, 16 + tilt, 2, 3, Ink); c.Rect(23, 16 + tilt, 2, 3, Ink); }
+        c.Line(14, 22 + tilt, 21, 21 + tilt, Ink);
+        c.Outline(C("5a5040"));
+        return c;
+    }
+
+    static Canvas Dust(int f)
+    {
+        var c = new Canvas(38, 34);
+        var r = new System.Random(77 + f);
+        for (int i = 0; i < 260; i++)
+        {
+            float a = (float)(r.NextDouble() * Math.PI * 2), d = (float)Math.Sqrt(r.NextDouble());
+            int x = (int)(19 + Math.Cos(a) * d * 17), y = (int)(18 + Math.Sin(a) * d * 13);
+            byte g = (byte)r.Next(110, 190);
+            c.Set(x, y, new Color32(g, (byte)(g - 6), (byte)(g - 14), (byte)r.Next(160, 255)));
+        }
+        c.Ellipse(19, 18, 9, 7, C("a09a90"));
+        c.Shade(1.1f, 0.85f);
+        // сонные глаза
+        int o = f % 2;
+        c.Line(13, 17 + o, 16, 17 + o, Ink); c.Line(22, 17 + o, 25, 17 + o, Ink);
+        c.Ellipse(19, 22, 1.5f, 1, C("605a50"));
+        return c;
+    }
+
     static Canvas Static(int v)
     {
         var c = new Canvas(24, 24);
@@ -664,6 +1205,76 @@ public static class Art
                 c.Circle(4.5f, 4.5f, 4.5f, C("c0a060")); c.Circle(4.5f, 4.5f, 1.5f, Clear);
                 for (int i = 0; i < 8; i += 2) c.Set(i % 2 == 0 ? i : 8 - i, i / 2 * 2, Clear);
                 return c;
+            case "b_bubble":
+                c = new Canvas(8, 8);
+                c.Ring(4, 4, 3.6f, 1, C("a0e0ff")); c.Set(2, 2, C("ffffff")); c.Set(3, 2, C("e0f8ff"));
+                return c;
+            case "b_seed":
+                c = new Canvas(5, 7);
+                c.Ellipse(2.5f, 3.5f, 2.3f, 3.3f, C("b08850")); c.Set(2, 2, C("e0c090"));
+                return c;
+            case "b_straw":
+                c = new Canvas(3, 10);
+                c.Line(1, 0, 1, 9, C("e8c860")); c.Set(0, 0, C("c0a040")); c.Set(2, 1, C("c0a040"));
+                return c;
+            case "b_pixel":
+                c = new Canvas(6, 6);
+                c.Rect(0, 0, 6, 6, C("40e0ff")); c.Rect(1, 1, 4, 4, C("ff4fd8")); c.Rect(2, 2, 2, 2, C("ffffff"));
+                return c;
+            case "b_toy":
+                c = new Canvas(8, 8);
+                c.Circle(4, 4.5f, 3.4f, C("f0a050")); c.Set(1, 1, C("f0a050")); c.Set(6, 1, C("f0a050"));
+                c.Set(3, 4, Ink); c.Set(5, 4, Ink);
+                return c;
+            case "b_star":
+                c = new Canvas(7, 7);
+                c.Line(3, 0, 3, 6, C("fff4a0")); c.Line(0, 3, 6, 3, C("fff4a0"));
+                c.Set(2, 2, C("ffe070")); c.Set(4, 4, C("ffe070")); c.Set(2, 4, C("ffe070")); c.Set(4, 2, C("ffe070"));
+                return c;
+            case "b_plate":
+                c = new Canvas(9, 9);
+                c.Circle(4.5f, 4.5f, 4.5f, C("f0f0f0")); c.Ring(4.5f, 4.5f, 3, 1, C("a0c0e0"));
+                return c;
+            case "b_photo":
+                c = new Canvas(7, 8);
+                c.Rect(0, 0, 7, 8, C("ece4d4")); c.Rect(1, 1, 5, 4, C("8ab0d0")); c.Rect(1, 4, 5, 1, C("e0c890"));
+                return c;
+            case "b_wave":
+                c = new Canvas(5, 9);
+                c.Line(0, 0, 3, 2, C("ff9040")); c.Line(3, 2, 3, 6, C("ff9040")); c.Line(3, 6, 0, 8, C("ff9040"));
+                c.Line(1, 3, 1, 5, C("ffd080"));
+                return c;
+            case "b_ink":
+                c = new Canvas(8, 8);
+                c.Circle(4, 4, 3.3f, C("5a1028")); c.Set(0, 1, C("5a1028")); c.Set(7, 6, C("5a1028")); c.Set(6, 0, C("5a1028"));
+                c.Set(3, 3, C("a03050"));
+                return c;
+            case "b_claw":
+                c = new Canvas(11, 10);
+                c.Rect(4, 0, 3, 3, C("c8c8d0"));
+                c.Line(4, 3, 1, 9, C("c8c8d0")); c.Line(6, 3, 9, 9, C("c8c8d0")); c.Line(5, 3, 5, 7, C("a0a0a8"));
+                return c;
+            case "b_feather":
+                c = new Canvas(5, 9);
+                c.Line(2, 0, 2, 8, C("c0c8d0")); c.Line(1, 2, 1, 6, C("f0f0ec")); c.Line(3, 1, 3, 6, C("f0f0ec"));
+                return c;
+            case "b_link":
+                c = new Canvas(8, 6);
+                c.Ring(4, 3, 3, 1, C("8a8a90")); c.Set(1, 2, C("c0c0c8"));
+                return c;
+            case "b_slime":
+                c = new Canvas(6, 5);
+                c.Ellipse(3, 3, 3, 2, C("b8d8a0")); c.Set(2, 2, C("f0fff0"));
+                return c;
+            case "b_steam":
+                c = new Canvas(8, 8);
+                c.Circle(4, 4, 3.6f, C("e8e8f0")); c.Circle(5, 3, 1.5f, C("ffffff"));
+                return c;
+            case "b_dust":
+                c = new Canvas(7, 7);
+                var dr = new System.Random(5);
+                for (int i = 0; i < 49; i++) { float dx = i % 7 - 3, dy = i / 7 - 3; if (dx * dx + dy * dy < 10 && dr.NextDouble() < 0.7) c.Set(i % 7, i / 7, C("b0a898")); }
+                return c;
             default: // b_dot
                 c = new Canvas(7, 7);
                 c.Circle(3.5f, 3.5f, 3.5f, C("ffffff"));
@@ -772,6 +1383,45 @@ public static class Art
             case "neon:water":
                 c.Fill(C("1a0f2a"));
                 for (int y = 2; y < 16; y += 4) { int o = (y * 7 + v * 5) % 16; c.Line(o, y, o + 2, y, y % 8 == 2 ? C("ff4fd8") : C("40e0ff")); }
+                break;
+
+            // ---- Старый Дом ----
+            case "home:floor":
+                c.Rect(0, 0, 16, 16, (x, y) => (y % 4 == 3) ? C("4a3020") : (((y / 4) + v) % 2 == 0 ? C("7f5436") : C("774e32")));
+                for (int band = 0; band < 4; band++) { int sx = (band * 7 + v * 5 + 3) % 16; c.Line(sx, band * 4, sx, band * 4 + 2, C("4a3020")); }
+                c.Set((v * 3 + 5) % 16, 9, C("9a6a48"));
+                break;
+            case "home:rug":
+                c.Rect(0, 0, 16, 16, (x, y) => ((x + y) % 8 == 0 || (x - y + 16) % 8 == 0) ? C("a8505e") : C("7a3040"));
+                c.Set(4, 4, C("d8b060")); c.Set(12, 12, C("d8b060"));
+                break;
+            case "home:wall":
+                c.Fill(C("34405e"));
+                c.Speckle(seed, 0.04f, C("3e4a6a"));
+                if (v == 1)
+                {
+                    // окно, за ним ночь и дождь
+                    c.Rect(2, 1, 12, 11, C("c8b8a0"));
+                    c.Rect(3, 2, 10, 9, C("141c34"));
+                    c.Line(8, 2, 8, 10, C("c8b8a0")); c.Line(3, 6, 12, 6, C("c8b8a0"));
+                    c.Set(5, 3, C("f0f0c0")); c.Set(10, 4, C("6080c0")); c.Set(11, 8, C("6080c0")); c.Set(4, 9, C("6080c0"));
+                }
+                else
+                {
+                    // обои с бумажными ракетами
+                    c.Rect(10, 2, 2, 4, C("e0e0e0")); c.Set(10, 1, C("e05050")); c.Set(11, 1, C("e05050")); c.Set(10, 6, C("ff9040"));
+                    c.Set(3, 5, C("e0d080")); c.Set(6, 10, C("e0d080")); c.Set(13, 9, C("e0d080"));
+                }
+                c.Rect(0, 13, 16, 3, C("5a3a28")); c.Rect(0, 13, 16, 1, C("7a5238"));
+                break;
+            case "home:lamp":
+                c.Rect(7, 6, 2, 9, C("4a3a2a")); c.Rect(5, 14, 6, 2, C("3a2a1a"));
+                c.Tri(3, 7, 13, 7, 8, 0, C("e8c080")); c.Rect(4, 5, 8, 2, C("e8c080")); c.Line(4, 7, 11, 7, C("c09050"));
+                break;
+            case "home:boxes":
+                c.Rect(1, 7, 9, 8, C("b08850")); c.Rect(6, 2, 9, 8, C("c49a62"));
+                c.Line(10, 2, 10, 9, C("e8d8a8")); c.Line(1, 10, 9, 10, C("e8d8a8"));
+                c.Rect(8, 5, 5, 2, C("f4f0e8")); c.Line(9, 6, 11, 6, C("6a6a6a"));
                 break;
 
             // ---- Бесконечный Архив ----

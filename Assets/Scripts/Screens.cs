@@ -77,7 +77,7 @@ public static class Screens
 
     static IEnumerator Prewarm()
     {
-        foreach (var k in new[] { "dock", "battle", "boss", "echo", "garden", "neon", "archive", "oculus", "oculus_boss", "gameover", "tape1", "tape2", "tape3", "tape4",
+        foreach (var k in new[] { "dock", "battle", "boss", "echo", "garden", "neon", "home", "archive", "oculus", "oculus_boss", "gameover", "tape1", "tape2", "tape3", "tape4",
                      "blip", "select", "confirm", "hurt", "heal", "erase", "slash", "spare", "encounter", "save", "click", "beep" })
         {
             Tracks.Get(k);
@@ -254,6 +254,28 @@ public static class Screens
             case "moth": return "Лети к луне, Ноа!";
             case "token": return "Я в кармане, помнишь? Звяк!";
             case "merchant": return "Без сделок. Просто живи.";
+            case "umbrella": return "Если пойдёт дождь — я рядом. Но это просто дождь.";
+            case "bottle": return "Буль! Тебя ждут двадцать три подписи!";
+            case "seed": return "Расти за двоих! А я — за троих!";
+            case "scarecrow": return "Подпускай людей, Ноа. Даже ворон.";
+            case "tv": return "Эфир окончен. Дальше — прямой эфир. Твоя жизнь.";
+            case "claw": return "Кота береги! Выигрыш века!";
+            case "nightlight": return "Темноты больше нет. Есть просто ночь.";
+            case "chair": return "Садись к столу. Мама ждёт.";
+            case "photo": return "Ты помнишь его лицо. Без меня.";
+            case "radio": return "Это была не твоя вина. Слышишь? Не твоя.";
+            case "bookmark": return "Глава тринадцатая! Читай вслух!";
+            case "stamp": return "Печать «ПОМНИТЬ» действительна бессрочно.";
+            case "gull": return "Кья! Купи себе мороженое! И держи крепче!";
+            case "anchor": return "Лодка уплыла, а ты остался. Так и надо.";
+            case "snail": return "Говори... сейчас... всегда... сейчас...";
+            case "swing": return "Выше, Ноа! Сам! Выше!";
+            case "ticket": return "Тебе повезло. Помни об этом.";
+            case "jukebox": return "Номер сорок два! На повтор!";
+            case "sneakers": return "Беги, Ноа! За двоих!";
+            case "kettle": return "Две чашки. Не забудь. Она ждёт.";
+            case "index": return "Статус: НАЙДЕН. Печать стоит.";
+            case "dust": return "Апчхи. На память.";
             case "page": return "Допиши меня!";
         }
         return null;
@@ -291,7 +313,7 @@ public static class Screens
         Gm.mode = Mode.Scene;
         bool faceless = false;
         var cast = new List<string> { "skrip", "echo" };
-        foreach (var id in S.spared) if (id != "oculus") cast.Add(Enemies.Get(id).sprite);
+        foreach (var id in S.spared) if (id != "oculus" && cast.Count < 16) cast.Add(Enemies.Get(id).sprite);
         cast.Add("npc_bg");
         Gm.onDraw = () => DrawParty(cast, faceless);
         Gm.music.pitchMul = 1;
@@ -433,8 +455,7 @@ public static class Screens
         var lines = new List<string>
         {
             title, "", "", "КОЛЫБЕЛЬНАЯ ДЛЯ ЭХА", "Lullaby of Echoes", "", "",
-            "Идея", "Антон", "",
-            "Разработал", "Лёха", "", "",
+            "Идея и разработка", "Лёха", "", "",
             "Ты выслушал:"
         };
         if (S.spared.Count == 0) lines.Add("никого");
