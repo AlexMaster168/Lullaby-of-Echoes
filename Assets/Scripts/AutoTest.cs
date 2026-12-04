@@ -50,6 +50,9 @@ public static class AutoTest
         {
             if (type == LogType.Exception || type == LogType.Error) Debug.Log("[AUTOTEST] ERROR: " + msg + "\n" + st);
         };
+        // Бот не должен оставлять после себя сохранения и флаги концовок (серый экран Пути Стирания и т.п.)
+        if (Mode != "shot" && Mode != "idle")
+            Application.quitting += () => { PlayerPrefs.DeleteAll(); PlayerPrefs.Save(); };
 
         Application.wantsToQuit += () => { Log("QUIT requested: " + System.Environment.StackTrace); return true; };
         Gm.StartCoroutine(Watch());

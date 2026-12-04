@@ -109,7 +109,7 @@ Build\LullabyOfEchoes.exe -autotest pacifist -shotdir shots -logFile test.log
 ```
 
 Маршруты: `pacifist`, `erase`, `mixed`, а также `intro` и `scenes` для точечных проверок. Результаты в логе помечены `[AUTOTEST]`.
-**Внимание:** автотест очищает сохранения игры.
+**Внимание:** автотест очищает сохранения игры — и перед прогоном, и после выхода.
 
 ## Авторы
 
